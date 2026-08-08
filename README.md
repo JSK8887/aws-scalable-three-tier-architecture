@@ -70,7 +70,7 @@ The ASG uses dynamic CloudWatch alarm policies (`WordpressHIGHCPU` and `Wordpres
 
 To confirm the entire multi-tier pipeline is working end-to-end, the application is accessed directly through the public Application Load Balancer DNS endpoint (`a4lwordpressalb-1364061952.us-east-1.elb.amazonaws.com`) rather than hitting individual EC2 instance IP addresses.
 
-![WordPress Application Live via ALB DNS](<images/Screenshot 2026-08-03 221651.jpg>)
+![WordPress Application Live via ALB DNS](<images/Screenshot 2026-08-03 221651.png>)
 
 ---
 
