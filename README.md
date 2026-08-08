@@ -2,7 +2,7 @@
 
 This project documents the evolution of a WordPress application from a single, monolithic EC2 instance into a highly available, self-healing, multi-tier cloud architecture on AWS.
 
-![SSM Parameter Store](<images/Screenshot 2026-08-03 214709.png>)
+---
 
 ## Stage 1: Centralized Secrets & Monolithic Deployment
 
@@ -10,10 +10,9 @@ To establish solid security practices from the start, I configured AWS Systems M
 
 Using these parameters, I manually built a single-tier WordPress application on an Amazon EC2 Linux instance via the command line.
 
+![SSM Parameter Store](<images/Screenshot 2026-08-03 214709.png>)
 
-![Launch_template_img_1](<images/Screenshot 2026-08-03 215627.png>)
-
-![Launch_template_img_2](<images/Screenshot 2026-08-03 215405.png>)
+---
 
 ## Stage 2: Automated Instantiation via Launch Templates
 
@@ -21,10 +20,10 @@ After testing the manual setup, I terminated the original EC2 instance and trans
 
 However, at this stage, the infrastructure remained a monolithic single point of failure. Because the database engine and local application storage lived on the exact same instance, launching multiple instances for horizontal scaling was not yet possible without causing database syncing errors and data drift.
 
+![Launch Template Details 1](<images/Screenshot 2026-08-03 215627.png>)
+![Launch Template Details 2](<images/Screenshot 2026-08-03 215405.png>)
 
-![rds](<images/Screenshot 2026-08-03 223302.png>)
-
-![rds](<images/Screenshot 2026-08-03 223355.png>)
+---
 
 ## Stage 3: Decoupling the Database Layer (Amazon RDS)
 
@@ -32,21 +31,21 @@ To enable true multi-tier scaling, I decoupled the database tier from the applic
 
 With the database tier separated, the architecture transitioned into a 2-tier system. The database layer can now scale, backup, and manage failover independently of the compute instances.
 
+![RDS Overview](<images/Screenshot 2026-08-03 223302.png>)
+![RDS Private Subnets & Network](<images/Screenshot 2026-08-03 223355.png>)
 
-![efs](<images/Screenshot 2026-08-03 215939.png>)
-
-![efs](<images/Screenshot 2026-08-03 220027.png>)
+---
 
 ## Stage 4: Shared File Storage with Amazon EFS
 
 To ensure application state consistency across multiple web instances, I detached local media uploads from individual instances and mounted an Amazon Elastic File System (EFS) volume. This transformed the compute layer into a stateless web tier.
 
+![EFS File System Overview](<images/Screenshot 2026-08-03 215939.png>)
+![EFS Network Targets](<images/Screenshot 2026-08-03 220027.png>)
+
+---
 
 ## Stage 5: High Availability & Elasticity
-
-![ALB Overview and Multi-AZ Configuration](<images/Screenshot 2026-08-03 220147.png>)
-
-![Target Group Health Checks](<images/Screenshot 2026-08-03 222551.jpg>)
 
 ### 1. Application Load Balancer (ALB) & Traffic Distribution
 
@@ -54,12 +53,8 @@ To route incoming user web traffic efficiently, I created an internet-facing App
 
 I configured an HTTP listener on port 80 to forward traffic to the target group `A4LWORDPRESSALBTG`, which continuously runs health checks to ensure traffic is only routed to healthy EC2 instances.
 
-
-![Auto Scaling Group Capacity & Settings](<images/Screenshot 2026-08-03 222653.png>)
-
-![Auto Scaling Activity Logs & Alarm Triggers](<images/Screenshot 2026-08-03 222815.jpg>)
-
-![Active Multi-AZ EC2 Instances](<images/Screenshot 2026-08-03 222918.png>)
+![ALB Overview and Multi-AZ Configuration](<images/Screenshot 2026-08-03 220147.png>)
+![Target Group Health Checks](<images/Screenshot 2026-08-03 222551.jpg>)
 
 ### 2. Auto Scaling Group (ASG) & Dynamic Elasticity
 
@@ -67,6 +62,11 @@ To handle traffic spikes and eliminate single points of failure, I deployed an A
 
 The ASG uses dynamic CloudWatch alarm policies (`WordpressHIGHCPU` and `WordpressLOWCPU`) to automatically scale EC2 capacity up or down based on load. It also monitors instance health and automatically replaces failed instances across multiple Availability Zones without human intervention.
 
+![Auto Scaling Group Capacity & Settings](<images/Screenshot 2026-08-03 222653.png>)
+![Auto Scaling Activity Logs & Alarm Triggers](<images/Screenshot 2026-08-03 222815.jpg>)
+![Active Multi-AZ EC2 Instances](<images/Screenshot 2026-08-03 222918.png>)
+
+---
 
 ## Key Takeaways
 * Built multi-AZ fault tolerance for high availability.
