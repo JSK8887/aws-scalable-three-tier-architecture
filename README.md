@@ -54,7 +54,7 @@ To route incoming user web traffic efficiently, I created an internet-facing App
 I configured an HTTP listener on port 80 to forward traffic to the target group `A4LWORDPRESSALBTG`, which continuously runs health checks to ensure traffic is only routed to healthy EC2 instances.
 
 ![ALB Overview and Multi-AZ Configuration](<images/Screenshot 2026-08-03 220147.png>)
-![Target Group Health Checks](<images/Screenshot 2026-08-03 222551.jpg>)
+![Target Group Health Checks](<images/Screenshot 2026-08-03 222551.png>)
 
 ### 2. Auto Scaling Group (ASG) & Dynamic Elasticity
 
@@ -63,7 +63,7 @@ To handle traffic spikes and eliminate single points of failure, I deployed an A
 The ASG uses dynamic CloudWatch alarm policies (`WordpressHIGHCPU` and `WordpressLOWCPU`) to automatically scale EC2 capacity up or down based on load. It also monitors instance health and automatically replaces failed instances across multiple Availability Zones without human intervention.
 
 ![Auto Scaling Group Capacity & Settings](<images/Screenshot 2026-08-03 222653.png>)
-![Auto Scaling Activity Logs & Alarm Triggers](<images/Screenshot 2026-08-03 222815.jpg>)
+![Auto Scaling Activity Logs & Alarm Triggers](<images/Screenshot 2026-08-03 222815.png>)
 ![Active Multi-AZ EC2 Instances](<images/Screenshot 2026-08-03 222918.png>)
 
 ---
