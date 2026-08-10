@@ -8,7 +8,7 @@ This project documents the evolution of a WordPress application from a single, m
 
 ![AWS 3-Tier Architecture Stage 5](<images/STAGE5 - ASG & ALB.png>)
 
-> *Architecture design based on [Adrian Cantrill's AWS Course Materials](https://learn.cantrill.io).*
+> *Architecture design based on [Adrian Cantrill's AWS Elastic WordPress Evolution Lab](https://github.com/acantril/learn-cantrill-io-labs/tree/master/aws-elastic-wordpress-evolution).*
 
 ---
 
