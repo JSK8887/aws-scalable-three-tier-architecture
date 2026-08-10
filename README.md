@@ -4,6 +4,14 @@ This project documents the evolution of a WordPress application from a single, m
 
 ---
 
+## 📐 Architecture Diagram
+
+![AWS 3-Tier Architecture Stage 5](<images/STAGE5 - ASG & ALB.png>)
+
+> *Architecture design based on [Adrian Cantrill's AWS Course Materials](https://learn.cantrill.io).*
+
+---
+
 ## Stage 1: Centralized Secrets & Monolithic Deployment
 
 To establish solid security practices from the start, I configured AWS Systems Manager (SSM) Parameter Store to hold critical environment variables—including database credentials, endpoints, and identifiers (`DBUser`, `DBPassword`, etc.). Storing credentials securely in Parameter Store eliminated hardcoded secrets on the instance and set up the foundation for dynamic instance bootstrapping during scaling.
